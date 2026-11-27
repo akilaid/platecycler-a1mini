@@ -10,15 +10,32 @@ nothing.
 ## Install
 Download the build for your system from **Releases**, or from the **Actions** artifacts.
 
-- **macOS:** `chmod +x platecycler-a1mini-darwin-*`, then `xattr -c platecycler-a1mini-darwin-*`
-  so Gatekeeper doesn't block it.
-- **Windows:** use the `.exe` as is.
+### macOS: allow it to run
+macOS won't run a program downloaded in a browser unless it comes from a verified developer, and
+the download also loses its "executable" permission. Run these once in Terminal; for an Intel Mac,
+use `darwin-amd64` instead of `darwin-arm64`:
 
+```bash
+mkdir -p ~/platecycler
+mv ~/Downloads/platecycler-a1mini-darwin-arm64 ~/platecycler/
+chmod +x ~/platecycler/platecycler-a1mini-darwin-arm64   # make it executable
+xattr -c ~/platecycler/platecycler-a1mini-darwin-arm64   # clear the "downloaded from the internet" flag
+~/platecycler/platecycler-a1mini-darwin-arm64            # test: should print the usage text
+```
+
+If you skip `xattr -c`, macOS blocks the program and Bambu Studio reports "Post-processing script … failed".
+Keep it outside Documents, Desktop and Downloads, otherwise macOS asks for permission before Bambu Studio can run it.
+After replacing it with a newer download, run the `chmod` and `xattr` lines again.
+
+### Windows
+Use the `.exe` as is. If Windows blocks it, right-click it → **Properties** → tick **Unblock** → **OK**.
+
+### Bambu Studio
 In Bambu Studio, open the A1 mini **process** preset and turn on **Advanced**. Under
 **Others → Post-processing Scripts**, enter the full path to the program, then save the preset:
 
 ```
-/Users/<you>/platecycler/platecycler-a1mini-darwin-arm64
+~/platecycler/platecycler-a1mini-darwin-arm64
 C:\platecycler\platecycler-a1mini-windows-amd64.exe
 ```
 
